@@ -1,26 +1,100 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Bijan brand palette */
+  --color-bijan-bg:        #0F0D0B;
+  --color-bijan-surface:   #161210;
+  --color-bijan-card:      #1E1916;
+  --color-bijan-gold:      #C9A24B;
+  --color-bijan-gold-muted:#A07C2F;
+  --color-bijan-maroon:    #5C1A1B;
+  --color-bijan-ivory:     #F2EDE4;
+  --color-bijan-ivory-dim: #B8B0A2;
+  --color-bijan-border:    #2E2520;
+
+  /* Map to shadcn CSS vars */
+  --color-background:         var(--background);
+  --color-foreground:         var(--foreground);
+  --color-card:               var(--card);
+  --color-card-foreground:    var(--card-foreground);
+  --color-popover:            var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary:            var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary:          var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:              var(--muted);
+  --color-muted-foreground:   var(--muted-foreground);
+  --color-accent:             var(--accent);
+  --color-accent-foreground:  var(--accent-foreground);
+  --color-destructive:        var(--destructive);
+  --color-border:             var(--border);
+  --color-input:              var(--input);
+  --color-ring:               var(--ring);
+  --font-sans:    var(--font-sans);
+  --font-mono:    var(--font-geist-mono);
+  --font-heading: var(--font-heading);
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background:           #0F0D0B;
+  --foreground:           #F2EDE4;
+  --card:                 #1E1916;
+  --card-foreground:      #F2EDE4;
+  --popover:              #1E1916;
+  --popover-foreground:   #F2EDE4;
+  --primary:              #C9A24B;
+  --primary-foreground:   #0F0D0B;
+  --secondary:            #5C1A1B;
+  --secondary-foreground: #F2EDE4;
+  --muted:                #2E2520;
+  --muted-foreground:     #B8B0A2;
+  --accent:               #2E2520;
+  --accent-foreground:    #C9A24B;
+  --destructive:          oklch(0.577 0.245 27.325);
+  --border:               #2E2520;
+  --input:                #2E2520;
+  --ring:                 #C9A24B;
+  --radius:               0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background-color: #0F0D0B;
+    color: #F2EDE4;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), Georgia, serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Gold hairline rule utility */
+@layer utilities {
+  .divider-gold {
+    border-top: 1px solid #C9A24B33;
+  }
+  .focus-gold {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A24B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F0D0B];
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
 }
